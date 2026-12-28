@@ -14,7 +14,7 @@
 
 ## 저장소에서 먼저 볼 곳
 
-GitHub 비공개 저장소에서 운영하며 Next.js, React, Three.js, Supabase를 사용하고 Vercel에 배포한다. 개발 환경 설정은 [README](../README.md)를 따른다. 문서와 함께 저장소 전체를 열어야 아래 상대 링크를 사용할 수 있다.
+GitHub 비공개 저장소에서 운영하며 Next.js, React, Three.js, Supabase를 사용한다. 개발 환경 설정은 [README](../README.md)를 따른다. 문서와 함께 저장소 전체를 열어야 아래 상대 링크를 사용할 수 있다.
 
 | 위치 | 현재 역할 |
 |---|---|

@@ -16,7 +16,7 @@
 | `SUPABASE_SECRET_KEY` | Settings → API Keys의 서버 전용 `sb_secret_…` |
 | `FARM_AUTH_PEPPER` | 서버에서만 쓰는 64자리 소문자 16진수. 처음 한 번 생성한 뒤 보관합니다. |
 
-새 환경에서 비밀값을 생성할 때는 `node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"`를 사용합니다. 같은 Supabase DB를 쓰는 로컬과 Vercel은 같은 `FARM_AUTH_PEPPER`를 사용해야 합니다. 이 값을 바꾸면 기존 계정의 로그인과 복구가 끊깁니다. `.env.local`은 Git에서 제외됩니다.
+새 환경에서 비밀값을 생성할 때는 `node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"`를 사용합니다. 같은 Supabase DB를 쓰는 모든 환경은 같은 `FARM_AUTH_PEPPER`를 사용해야 합니다. 이 값을 바꾸면 기존 계정의 로그인과 복구가 끊깁니다. `.env.local`은 Git에서 제외됩니다.
 
 ## 농장 조작과 3D 모델
 
@@ -33,10 +33,3 @@
 - `npm test`는 ID, 비밀번호, 복구 코드 처리 규칙, 농장 배치·생산·교류, 터치 판정과 모델 출처를 검사합니다.
 - `npm run build`는 배포용 Next.js 빌드를 생성합니다.
 - `tests/open-farm.sql`은 동시 저장 충돌, 두 계정 간 원자적 갱신, 공유 링크와 권한을 검사하고 테스트 데이터를 롤백합니다.
-
-## Vercel에 배포하기
-
-GitHub 비공개 저장소를 Vercel의 **Add New → Project**에서 가져오고, Environment Variables에 위 네 값을 추가합니다. 첫 지인 테스트에는 [배포 접근 보호](https://vercel.com/docs/deployment-protection)를 켠 Preview 배포를 공유합니다. 게임 내 계정만으로 접속 범위가 제한되지는 않습니다.
-
-
-

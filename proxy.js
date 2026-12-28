@@ -12,7 +12,7 @@ export async function proxy(request) {
       setAll(values) {
         for (const { name, value } of values) request.cookies.set(name, value)
         response = NextResponse.next({ request })
-        for (const { name, value, options } of values) response.cookies.set(name, value, { ...options, httpOnly: true, secure: process.env.VERCEL === '1' })
+        for (const { name, value, options } of values) response.cookies.set(name, value, { ...options, httpOnly: true, secure: process.env.NODE_ENV === 'production' })
       },
     },
   })
